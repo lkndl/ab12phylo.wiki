@@ -26,13 +26,13 @@ conda install -c conda-forge adwaita-icon-theme hicolor-icon-theme
 If you get an `UnsatisfiableError` in conda because of incompatible packages, please use the next approach:
 
 #### b) install to a newly created python3 conda environment
-You could run `conda create -n <env> python=3.x` with `x==6|7|8|9` and proceed as in [a)](#a-install-to-an-existing-python3-conda-environment) or download [this file](/recipe/gtk-env.yaml) for Linux or [that file](/recipe/win-env.yaml) for Windows, then open a terminal or Anaconda Powershell in your download folder and set up the environment specified inside via
+You could run `conda create -n <env> python=3.x` with `x==6|7|8|9` and proceed as in [a)](#a-install-to-an-existing-python3-conda-environment) or download [this file](/recipe/ab1.yaml) for Linux or [that file](/recipe/win.yaml) for Windows, then open a terminal or Anaconda Powershell in your download folder and set up the environment specified inside via
 ```shell script
-conda env create -f gtk-env.yaml
+conda env create -f ab1.yaml
 ```
 and then install AB12PHYLO:
 ```shell script
-conda activate gtk-env
+conda activate ab1
 conda install -c lkndl ab12phylo
 ```
 
