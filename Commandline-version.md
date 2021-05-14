@@ -1,14 +1,3 @@
-
-
-Re-describe the process in a little more detail. Especially the runnable parts of the pipeline
-
-
-
-
-
-
-
-
 ## Getting Started
 
 If you run `ab12phylo-cmd` without parameters or with `-h` it will show you the quick usage help:
@@ -68,7 +57,7 @@ RUN MODES:
                         command.
 [...]
 ```
-As the full output is a lot, we introduce this more gradually now:
+As the full output is a lot to take in, here is a more gradual introduction:
 
 ### Basic options
 A simple real-world invocation might look like this:
@@ -231,10 +220,12 @@ AB12PHYLO can plot an additional rectangular tree with an MSA visualization next
 #### Tree modifications
 You can `-drop_nodes`, `-replace_nodes` or subtrees with a placeholder, or `-root` the tree with an outgroup sequence. These options accept integer node indices from [motif search](#results--motif-search). Also see the `VISUALIZATION` section of `--help`, but here is an example:
 
-![screenshot of the results page showing a small tree](https://github.com/lkndl/ab12phylo/wiki/images/rooting_1.png)
-To root the tree above at the sample labelled as *Alternaria doliconidium*, enter a query that matches the label and press `SUBTREE`. This will return the index of the node in the tree, here `18`.
-![screenshot of the results page showing a small tree](https://github.com/lkndl/ab12phylo/wiki/images/rooting_2.png)
+![screenshot of the results page showing a small tree](https://github.com/lkndl/ab12phylo/wiki/images/rooting_1.png)  
 
+To root the tree above at the sample labelled as *Alternaria doliconidium*, enter a query that matches the label and press `SUBTREE`. This will return the index of the node in the tree, here `18`.  
+
+![screenshot of the results page showing a small tree](https://github.com/lkndl/ab12phylo/wiki/images/rooting_2.png)
+ 
 Then re-running `ab12phylo-cmd` with `-viz -root 18` will give us:
 ![screenshot of the results page showing a small tree](https://github.com/lkndl/ab12phylo/wiki/images/rooting_3.png)
 
