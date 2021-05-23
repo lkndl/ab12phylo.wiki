@@ -8,7 +8,7 @@ The recommended way to install AB12PHYLO is via [conda](https://docs.conda.io/),
 conda activate <env>
 conda install -c lkndl ab12phylo
 ```
-where `<env>` is your environment. Please do not install to `(base)`! On `linux-64` nux or `osx-64` systems, you can then install a combination of the external tools you would like to use via
+where `<env>` is your environment. Please do not install to `(base)`! On `linux-64` or `osx-64` systems, you can then install a combination of the external tools you would like to use via
 ```shell script
 conda install -c bioconda mafft clustalo muscle t-coffee "blast>=2.9.0" raxml-ng "gblocks=0.91b" 
 ```
