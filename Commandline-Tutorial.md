@@ -1,10 +1,10 @@
 
-If you run `ab12phylo-cmd` without parameters or with `-h` it will show you the quick usage help:
+If you run `ab12phylo-cmd` without parameters or with `-h`, it will show you the usage help:
 
 ```shell
 $ ab12phylo-cmd
 
-AB12PHYLO commandline version 0.5.6-beta built on 23 May 2021
+AB12PHYLO commandline version 0.5.7-beta built on 24 May 2021
 
 usage: ab12phylo-cmd [-h] [-p1 | -p2 | -px] [-viz] [-view] [-dir DIR]
                      [-g GENES [GENES ...]] [-abi ABI_DIR] [-abiset ABI_SET]
@@ -67,22 +67,24 @@ As the full output is a lot to take in, here is a more gradual introduction:
 
 
 #### Trace data
-First, make sure all the ABI trace files for your tree inference project are in a single directory. It's ok if they are distributed across several subdirectories, but there should not be any other files ending in `.ab1` that you don't want to have in your tree. (In fact, you can also use a file with an exclusive list of filenames for your analysis, but that's already an advanced feature.)  
-When you have identified the root directory of all your ABI trace data, let's start building our command:
+First, make sure all the ABI trace files for your tree inference project are in a single directory. It's ok if they are distributed across several subdirectories, but there should not be any files ending in `.ab1` that you do not want in the tree. (In fact, you can also use a file with an exclusive list of filenames for your analysis, but that's already an advanced feature.)  
+When you have identified the root directory of all your ABI trace data, let's start building a command:
 ```shell script
 ab12phylo-cmd -abi <seq_dir> 
 ```
-where `<seq_dir>` is the directory. Leave out the `<>`, of course, they are meant to signify a placeholder. Also, `-abi` is actually the short option of `--abi_dir`: You can use either one, but we will always stick to the short options in this tutorial.  
-So, the path of your directory might look like this: `/home/me/mystuff/phylogenetics/all_the_ABI_data`  
-If there are any spaces in your path, make sure to surround it with "", so it looks like `"phylogenetics and popgen/all the ABI data"`.   
+where `<seq_dir>` is the directory. Leave out the `<>` of course, they are meant to signify a placeholder. Also, `-abi` is actually the short option of `--abi_dir`: You can use either one, but this tutorial will predominantly use the short options.  
+The path of your directory might then look like this:   
+`/home/me/mystuff/phylogenetics/all_the_ABI_data`   
+If there are any spaces in the path, make sure to surround it with "", so it looks like     
+`"phylogenetics and popgen/all the ABI data"`.   
 
 
 #### Wellsplates 
-You might have wellsplate mappings, meaning one or more files in `.csv` format that look like this example
-`wellsplates/box_2.csv`:
+You might have wellsplate mappings, meaning one or more files in `.csv` format like this:
+`wellsplates/box_2.csv`
 ```
 CS322,CS313,CS084,...
-CS079,CS327,CS004,...
+CS079,CS327,...
 ...
 ```
 Follow the same approach as for the directory with ABI trace files:
@@ -92,44 +94,44 @@ ab12phylo-cmd -abi <seq_dir> -csv <wellsplates_dir>
 
 
 #### Genes / Loci
-Wellsplate mappings use the filename, so there is probably a file that looks a bit like `FN_box2_ITS1F_C01.ab1` in your collection that will then be mapped to `CS084` because it comes from the well C01 on plate/box number 2. You can see how that was extracted from the filename, but there is more important information. First, the sampled gene is in there: `ITS1F`. Tell `ab12phylo-cmd` about all the genes in your analysis:
+Wellsplate mappings use the filename, so there is probably a file in your dataset that looks a bit like `FN_box2_ITS1F_C01.ab1`, and maps to `CS084` because it comes from the well C01 on plate/box number 2. You can see how that was extracted from the filename, but there is additional information: First, the sampled gene `ITS1F`. Tell `ab12phylo-cmd` about all the genes in your analysis:
 ```shell script
 ab12phylo-cmd -abi <seq_dir> \
     -csv <wellsplates_dir> \
     -g <barcode_gene>
 ```
 You would pass `-g ITS1F` in our case.
-The backslashes `\\` are only there to tell your shell terminal that this command continues in the next line and can help you make it more readable, but you don't have to use them. Every commandline option explained here can also be set in a configuration file, [see the relevant section below.](#config-files)
+The backslashes `\\` are only there to tell the terminal that this command continues in the next line and can help to make it more readable, but you don't have to use them. Furthermore, every commandline option explained here can also be set in a configuration file, [see the relevant section below.](#config-files)
 
 
 #### Filename Parsing
-As you've seen, the plate number, gene name, and the sequencer's isolate coordinates are parsed from the `.ab1` filename. This is done using Regular Expression. You will probably have to adjust the default RegEx to your sequencer's filename pattern; a few examples can be found [here](https://regex101.com/r/Yulwlf/3) or [there](https://regex101.com/r/Yulwlf/5). To list all the filenames of your ABI trace files, you can use `find . -name '*.ab1'` on linux, where `.` means the current directory and its subdirectories are searched.  
-When you are done refining a RegEx with three capturing groups, pass it via `-regex_abi` if they occur in the order `plate_number--gene--well_ID`. If you're in a bash shell, make sure to enclose the expression with double quotes `"`!
+As you have seen, the plate number, gene name, and the sequencer's isolate coordinates are parsed from the `.ab1` filename. This is done using Regular Expressions. You will probably have to adjust the default RegEx to your sequencer's filename pattern; examples can be found [here](https://regex101.com/r/Yulwlf/3) or [there](https://regex101.com/r/Yulwlf/5). To list all ABI trace filenames, try `find . -name '*.ab1'` on linux. `.` indicates the current directory and its subdirectories are searched.  
+When you are done refining a RegEx with three capturing groups, pass it via `-r1` if they occur in the order `plate_number--gene--well_ID`. If you are using a bash shell or zsh, make sure to enclose the expression with double quotes `""`.
 ```shell script
 ab12phylo-cmd -abi <seq_dir> \
     -csv <wellsplates_dir> \
     -g <barcode_gene> \
     -r1 <"one_regular_expression">
 ```
-If plate number, gene and well ID do not occur in that order in your filenames, you will have to use three separate expressions, each with a single capturing group:
+If plate number, gene and well ID do not occur in that order in your filenames, specify three separate expressions, each with a single capturing group:
 ```shell script
 ab12phylo-cmd ...
     -r3 <"rx1" "rx2" "rx3">
 ```
 
-If you are wondering where `-r2` went, that option is for extracting the plate number from the wellsplate `.csv` filenames.   
-Last, you can pick out reverse reads with `-r4`, and `ab12phylo-cmd` will then add the reverse complement of these records to the dataset.
+The`-r2` option is used for extracting the plate number from wellsplate `.csv` filenames.   
+The last RegEx option is `-r4`, which is intended to identify reverse reads. `ab12phylo-cmd` will then add the reverse complement of these records to the dataset instead of the record itself.
 
 
 #### Reference taxa
-If you would like to compare your samples to some reference species, you can use reference data in `FASTA` format. Ideally these would be GenBank records [like this](https://www.ncbi.nlm.nih.gov/nuccore/AF347033.1?report=fasta&log$=seqview&format=text), and to be included, a reference has to be present for each gene, meaning there must be a record for each sample taxon per `<gene>.fasta` file.
+To compare samples to some reference taxa, use reference data in `FASTA` format. Ideally these would be GenBank records [like this](https://www.ncbi.nlm.nih.gov/nuccore/AF347033.1?report=fasta&log$=seqview&format=text), and to be included, a reference has to be present for each gene, meaning there must be a record for each sample taxon per `<gene>.fasta` file.
 ```shell
 ab12phylo-cmd ...
     -rf <ref.fasta>  <other_gene_ref.fasta>
 ```
 `-rf` means reference file(s); they have to be in the same order as the genes! 
 
-Alternatively, you can use `-rd` (meaning reference directory), but then the `FASTA` files have to be named accordingly, like `<ref_dir>/ITS1F.fasta` or `<ref_dir>/<other_gene>.fasta`.
+Alternatively, use `-rd` (meaning reference directory), but then the `FASTA` files have to be named accordingly, like `<ref_dir>/ITS1F.fasta` or `<ref_dir>/<other_gene>.fasta`.
 ```shell script
 ab12phylo-cmd ...
     -rd <ref_dir>
