@@ -29,15 +29,11 @@ All the columns in the table on the right must be extracted from the filename wi
 
 As a help, `Try online` will re-direct you to a page at [regex101.com](https://regex101.com/r/Yulwlf/8) with your current filenames and expressions already filled in. 
 
-
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/05_regex_early.png" width="946">  
-
+<br><br><img src="https://github.com/lkndl/ab12phylo/wiki/images/05_regex_early.png" width="946"><br><br>  
 
 If you have them, the expression to match reverse reads must only actually match those; meaning if you have `F` and `R` labels for forward and reverse reads, write an expression that only matches the reads labeled `R`.
 
-
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/06_regex_late.png" width="946">  
-
+<br><br><img src="https://github.com/lkndl/ab12phylo/wiki/images/06_regex_late.png" width="946"><br><br>  
 
 As you can see below, using named capturing groups is ok. Also check if any unexpected genes appear beside the table.
 
@@ -81,18 +77,13 @@ The Gblocks 0.91b presets defined for `ab12phylo-cmd` are also available in grap
 
 However, with most databases being very large, and remote API calls being de-prioritized very quickly, a manual [web BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi) is usually a lot faster:
 
+<br><br><img src="https://github.com/lkndl/ab12phylo/wiki/images/15_blast_upload.png" width="946"><br><br>
 
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/15_blast_upload.png" width="946">  
+Download the results as an `.XML` ...  
 
-
-Download the results as an `.XML` ...
-
-
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/16_blast_download.png" width="946">  
-
+<br><br><img src="https://github.com/lkndl/ab12phylo/wiki/images/16_blast_download.png" width="946"><br><br>
 
 ... and import them to `ab12phylo`. Make sure to select the correct gene first!
-
 
 <img src="https://github.com/lkndl/ab12phylo/wiki/images/17_blast_xml_result.png" width="946">  
 
