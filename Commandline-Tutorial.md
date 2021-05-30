@@ -4,7 +4,7 @@ If you run `ab12phylo-cmd` without parameters or with `-h`, it will show you the
 ```shell
 $ ab12phylo-cmd
 
-AB12PHYLO commandline version 0.5.8-beta built on 26 May 2021
+AB12PHYLO commandline version 0.5.9-beta built on 30 May 2021
 
 usage: ab12phylo-cmd [-h] [-p1 | -p2 | -px] [-viz] [-view] [-dir DIR]
                      [-g GENES [GENES ...]] [-abi ABI_DIR] [-abiset ABI_SET]
@@ -155,7 +155,7 @@ If this is the very first time you run `ab12phylo-cmd`, it might try installing 
 With `-test`, AB12PHYLO will read options from an auxiliary (or backup) config file at `<ab12phylo_installation_root>/ab12phylo_cmd/config/test_config.yaml` and run on these. The test run is set to `--verbose` (meaning a lot of small, often unimportant checkpoints will be printed to your terminal) and will run `--no_remote` BLAST search.
 
 
-## Config Files
+## Config files
 As just mentioned, the commandline AB12PHYLO uses files with detailed, static configurations. They somewhat shadow the commandline options, and are indeed intended to make your life a bit easier, and your commandline calls shorter. It is important to note that the commandline supersedes the config, meaning that passing e.g. `--max_threads 4` will override the line:
 ```yaml
 max_threads: 64  # CPU limit
