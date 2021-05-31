@@ -4,7 +4,7 @@ If you run `ab12phylo-cmd` without parameters or with `-h`, it will show you the
 ```shell
 $ ab12phylo-cmd
 
-AB12PHYLO commandline version 0.5.9-beta built on 30 May 2021
+AB12PHYLO commandline version 0.5.9-beta built on 31 May 2021
 
 usage: ab12phylo-cmd [-h] [-p1 | -p2 | -px] [-viz] [-view] [-dir DIR]
                      [-g GENES [GENES ...]] [-abi ABI_DIR] [-abiset ABI_SET]
@@ -105,7 +105,10 @@ The backslashes `\\` are only there to tell the terminal that this command conti
 
 
 #### Filename Parsing
-As you have seen, the plate number, gene name, and the sequencer's isolate coordinates are parsed from the `.ab1` filename. This is done using Regular Expressions. You will probably have to adjust the default RegEx to your sequencer's filename pattern; examples can be found [here](https://regex101.com/r/Yulwlf/3) or [there](https://regex101.com/r/Yulwlf/5). To list all ABI trace filenames, try `find . -name '*.ab1'` on linux. `.` indicates the current directory and its subdirectories are searched.  
+As you have seen, the plate number, gene name, and the sequencer's isolate coordinates are parsed from the `.ab1` filename with Regular Expressions. You will probably have to adjust the default RegEx to your sequencer's filename pattern; examples can be found [here](https://regex101.com/r/Yulwlf/10) or [there](https://regex101.com/r/Yulwlf/9). To list all ABI trace filenames, try `find . -name '*.ab1'` on linux, where `.` indicates the current directory and its subdirectories are searched.  
+
+> :warning: Make sure the file extension `.ab1` **is not** part of your regular expressions 
+
 When you are done refining a RegEx with three capturing groups, pass it via `-r1` if they occur in the order `plate_number--gene--well_ID`. If you are using a bash shell or zsh, make sure to enclose the expression with double quotes `""`.
 ```shell script
 ab12phylo-cmd -abi <seq_dir> \
@@ -117,6 +120,15 @@ If plate number, gene and well ID do not occur in that order in your filenames, 
 ```shell script
 ab12phylo-cmd ...
     -r3 <"rx1" "rx2" "rx3">
+```
+> :warning: Make sure to use three capturing groups / regular expressions even if you do not use wellsplates. In that case, the first one must match nothing `''`, a space `' '`, a minus `'-'` or an underscore `'_'`. These are accordingly not valid as plate IDs.
+
+If you define separate regular expressions in the `config.yaml`, make sure the `r3` line looks like a list as shown below, and that `r1` is commented out:
+```yaml
+regex_csv: (\d)+[^\d_]*.csv           # r2
+#regex_abi: '^(...)(...)(...)'        # r1
+regex_3: ['rx(1)', '(r)x2', 'r(x)3']  # r3
+regex_rev: '(Rev)|(rev)'              # r4
 ```
 
 The`-r2` option is used for extracting the plate number from wellsplate `.csv` filenames.   
