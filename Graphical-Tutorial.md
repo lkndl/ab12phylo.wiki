@@ -10,7 +10,9 @@ In the menu on the upper right, you will find the usual options to create a `new
 
 
 ## 1 Define a Dataset
-Many elements of the interface have tooltips to help you. You can see one below, telling you that selecting trace data by file extension and parent directory is recursive.   
+Many elements of the interface have tooltips to help you. You can see one below, telling you that selecting trace data by file extension and parent directory is recursive. 
+
+#### Wellsplates
 If you have wellsplate mappings, they have to be the same for all sequenced loci and must be in `.csv` format like this: 
 `wellsplates/box_2.csv`
 ```
@@ -18,6 +20,9 @@ CS322,CS313,CS084,...
 CS079,CS327,CS042,...
 ...
 ```
+
+#### Reference taxa
+In contrast to `ab12phylo-cmd`, the graphical `ab12phylo` accepts multiple files with reference data per gene. A complete set of sequences for a reference taxon is built from the set of per-gene sequences by matching descriptions as described [here](https://github.com/lkndl/ab12phylo/wiki/Commandline-Tutorial#reference-taxa).
 
 <img src="https://github.com/lkndl/ab12phylo/wiki/images/02_tooltip.png" width="946">  
 
@@ -37,7 +42,7 @@ If you have them, the expression to match reverse reads must only actually match
 
 As you can see below, using named capturing groups is ok. Also check if any unexpected genes appear beside the table.
 
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/07_regex_match.png" width="946">  
+<img src="https://github.com/lkndl/ab12phylo/wiki/images/07_regex_match.png" width="946">
 
 
 ## 3 ABI trace quality control

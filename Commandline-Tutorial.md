@@ -136,7 +136,18 @@ The last RegEx option is `-r4`, which is intended to identify reverse reads. `ab
 
 
 #### Reference taxa
-To compare samples to some reference taxa, use reference data in `FASTA` format. Ideally these would be GenBank records [like this](https://www.ncbi.nlm.nih.gov/nuccore/AF347033.1?report=fasta&log$=seqview&format=text), and to be included, a reference has to be present for each gene, meaning there must be a record for each sample taxon per `<gene>.fasta` file.
+To include reference taxa, provide a single file in `FASTA` format for each sequenced locus. Ideally the sequences within would be GenBank records [like this](https://www.ncbi.nlm.nih.gov/nuccore/AF347033.1?report=fasta&log$=seqview&format=text). As with regular samples, a reference must have a sequence for each gene to be included in the tree.   
+To understand how reference taxa are matched across genes, consider the following examples:
+```text
+>AF347033.1 Alternaria arborescens strain EGS 39-128 18S ribosomal RNA gene, partial sequence; (...)
+AGGGATCATTACACAAATATGAAGGCGGGCTGGAACCTCTCGG (...)
+>AY563277.1 Stemphylium vesicarium major allergen alt a1 (alt a 1) gene, partial cds (...)
+CGCTCTCTTCGCCGCTGCCGGCCTCGCTGCCGCCGCTCCCTTC (...)
+>ref. ICMP_19454
+TCGACGGGTGAGTTCGAGGCCCTGGAGATGCGCGATGGTGGCA (...)
+```
+As accession numbers are unique for a sequence, they cannot be used. AB12PHYLO splits the description at each `' '` and extracts the next two space-separated elements after the word `strain` or the accession number as the strain or species, respectively. Therefore, it would identify the examples above as strain `EGS 39-128`, or species `Stemphylium vesicarium`. Mind that using `>ICMP_19454` would not work, but the last example given above is parsed as `ICMP_19454`.
+
 ```shell
 ab12phylo-cmd ...
     -rf <ref.fasta>  <other_gene_ref.fasta>
