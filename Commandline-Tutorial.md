@@ -4,7 +4,7 @@ If you run `ab12phylo-cmd` without parameters or with `-h`, it will show you the
 ```shell
 $ ab12phylo-cmd
 
-AB12PHYLO commandline version 0.5.9-beta built on 31 May 2021
+AB12PHYLO commandline version 0.5.12-beta built on 31 May 2021
 
 usage: ab12phylo-cmd [-h] [-p1 | -p2 | -px] [-viz] [-view] [-dir DIR]
                      [-g GENES [GENES ...]] [-abi ABI_DIR] [-abiset ABI_SET]
