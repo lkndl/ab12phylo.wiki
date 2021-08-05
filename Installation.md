@@ -3,8 +3,9 @@
  
 The recommended way to install AB12PHYLO is via [conda](https://docs.conda.io/), as it enables easy installation of the widget toolkit for the graphical user interface, [GTK](https://www.gtk.org/).
 
-| :memo: | WINDOWS   |
-|--------|:----------|
+| :memo: | WINDOWS USERS |
+|--------|:--------------|
+
 *Windows users **must** use Anaconda, and run `ab12phylo-cmd --initialize` before starting the graphical `ab12phylo`!*
 
 #### a) install to an existing python3 conda environment
