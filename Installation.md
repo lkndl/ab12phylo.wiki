@@ -3,6 +3,10 @@
  
 The recommended way to install AB12PHYLO is via [conda](https://docs.conda.io/), as it enables easy installation of the widget toolkit for the graphical user interface, [GTK](https://www.gtk.org/).
 
+| :memo: | WINDOWS   |
+|--------|:----------|
+*Windows users **must** use Anaconda, and run `ab12phylo-cmd --initialize` before starting the graphical `ab12phylo`!*
+
 #### a) install to an existing python3 conda environment
 ```shell script
 conda activate <env>
@@ -28,11 +32,15 @@ conda install -c conda-forge adwaita-icon-theme hicolor-icon-theme
 If you get an `UnsatisfiableError` in conda because of incompatible packages, please use the next approach:
 
 #### b) install to a newly created python3 conda environment
-You could run `conda create -n <env> python=3.x` with `x==6|7|8|9` and proceed as in [a)](#a-install-to-an-existing-python3-conda-environment) or download [this file](https://github.com/lkndl/ab12phylo/blob/main/recipe/ab1.yaml) for Linux or [that file](https://github.com/lkndl/ab12phylo/blob/main/recipe/win-env.yaml) for Windows, then open a terminal or Anaconda Powershell in your download folder and set up the environment specified inside via
+You could run `conda create -n <env> python=3.x` with `x==6|7|8|9` and proceed as in [a)](#a-install-to-an-existing-python3-conda-environment) or download [this file](https://github.com/lkndl/ab12phylo/blob/main/recipe/ab1.yaml) for Linux or [that file](https://github.com/lkndl/ab12phylo/blob/main/recipe/win.yaml) for Windows, then open a terminal or Anaconda Powershell in your download folder and set up the environment specified inside. For Linux:
 ```shell script
 conda env create -f ab1.yaml
 ```
-and then install AB12PHYLO:
+and for windows in Anaconda prompt:
+```shell script
+conda env create -f win.yaml
+```
+Then install AB12PHYLO:
 ```shell script
 conda activate ab1
 conda install -c lkndl ab12phylo
