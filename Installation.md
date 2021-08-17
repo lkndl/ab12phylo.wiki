@@ -11,13 +11,21 @@ The recommended way to install AB12PHYLO is via [conda](https://docs.conda.io/),
 #### a) install to an existing python3 conda environment
 ```shell script
 conda activate <env>
-conda install -c lkndl ab12phylo
+conda install -c lkndl -c conda-forge -c bioconda ab12phylo
 ```
 where `<env>` is your environment. Please do not install to `(base)`! On `linux-64` or `osx-64` systems, you can then install a combination of the external tools you would like to use via
 ```shell script
 conda install -c bioconda mafft clustalo muscle t-coffee "blast>=2.9.0" raxml-ng "gblocks=0.91b" 
 ```
 Mind that these tools are not available on conda for `win-64` as of 14 May 2021, but might be installable otherwise. In general, the only disadvantage of not having a local installation is relying on the [EMBL service](https://www.ebi.ac.uk/Tools/msa/) to create the MSAs, as AB12PHYLO will download a tree inference tool (RAxML-NG or IQ-Tree 2) and BLAST+ when it is first run or if `--initialize` is passed; and Gblocks executables are packaged in AB12PHYLO.
+
+*Instead of always listing the channels to install from via `-c <channel>`, they can be added to your conda `.condarc` configuration via*
+
+```shell script
+conda config --add channels lkndl
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
 
 *The following fixes should not be necessary any longer, as `--initialize` now checks for these issues:*
 
@@ -44,7 +52,7 @@ conda env create -f win.yaml
 Then install AB12PHYLO:
 ```shell script
 conda activate ab1
-conda install -c lkndl ab12phylo
+conda install -c lkndl -c conda-forge -c bioconda ab12phylo
 ```
 
 #### c) install via pip from PyPI to your system python
