@@ -15,6 +15,7 @@ Click the green arrow on the right to open a Terminal in this environment. In th
 conda install -c lkndl -c conda-forge -c bioconda ab12phylo
 ```
 :exclamation: Windows users should manually run `ab12phylo-init`!  
+<br>
 After the installation finishes, please enter the command to download test data and some important non-python tools now:
 ```shell script
 ab12phylo-init
