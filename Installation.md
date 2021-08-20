@@ -5,9 +5,10 @@ The recommended way to install AB12PHYLO is via [conda](https://docs.conda.io/),
 
 #### a) quick installation on Windows
 :exclamation: Windows users must use Anaconda.  
+<br>
 Install Anaconda from [here](https://www.anaconda.com/products/individual). Then, start Anaconda Navigator and create a new python environment.
 
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/navigator_01.png" width="946">  
+<img src="https://github.com/lkndl/ab12phylo/wiki/images/navigator_01.png" width="946"><br><br>  
 
 Click the green arrow on the right to open a Terminal in this environment. In this command-line interface, you will see something like `(<env>) C:\Users\<your_user_name>>`. Now install AB12PHYLO by entering the command:
 ```shell script
@@ -23,7 +24,7 @@ You can now run `ab12phylo`.
 
 Instead of using Anaconda Navigator, you can also directly start Anaconda Prompt: 
 
-<img src="https://github.com/lkndl/ab12phylo/wiki/images/navigator_04.png" width="946">  
+<img src="https://github.com/lkndl/ab12phylo/wiki/images/navigator_04.png" width="762"><br><br>  
 
 and then run one after the other (using `ab1` as an example environment name as above)
 ```shell script
