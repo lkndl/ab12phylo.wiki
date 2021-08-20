@@ -13,11 +13,12 @@ Visit our Lab: https://www.remcostam.com/
 
 * [Installation](https://github.com/lkndl/ab12phylo/wiki/Installation)
   - [Instructions](https://github.com/lkndl/ab12phylo/wiki/Installation#installation-instructions)
-    * [**a)** install to existing conda environment](https://github.com/lkndl/ab12phylo/wiki/Installation#a-install-to-an-existing-python3-conda-environment)
-    * [**b)** install to a new conda environment](https://github.com/lkndl/ab12phylo/wiki/Installation#b-install-to-a-newly-created-python3-conda-environment)
-    * [**c)** install via `pip` to system python3](https://github.com/lkndl/ab12phylo/wiki/Installation#c-install-via-pip-from-pypi-to-your-system-python)
-    * [**d)** build from source via `git` and `pip`](https://github.com/lkndl/ab12phylo/wiki/Installation#d-build-ab12phylo-from-source-using-git-and-pip)
-    * [**e)** install to conda via `pip`](https://github.com/lkndl/ab12phylo/wiki/Installation#e-install-via-pip-inside-a-conda-environment)
+    * [**a)** quick installation on windows](https://github.com/lkndl/ab12phylo/wiki/Installation#a-quick-installation-on-windows)
+    * [**b)** install to existing conda environment](https://github.com/lkndl/ab12phylo/wiki/Installation#b-install-to-an-existing-python3-conda-environment)
+    * [**c)** tailor a conda environment for AB12PHYLO](https://github.com/lkndl/ab12phylo/wiki/Installation#c-tailor-a-conda-environment-for-ab12phylo)
+    * [**d)** install via `pip` to system python3](https://github.com/lkndl/ab12phylo/wiki/Installation#d-install-via-pip-from-pypi-to-your-system-python)
+    * [**e)** build from source via `git` and `pip`](https://github.com/lkndl/ab12phylo/wiki/Installation#e-build-ab12phylo-from-source-using-git-and-pip)
+    * [**f)** install to conda via `pip`](https://github.com/lkndl/ab12phylo/wiki/Installation#f-install-via-pip-inside-a-conda-environment)
   - [Updating](https://github.com/lkndl/ab12phylo/wiki/Installation#updating)
 
 

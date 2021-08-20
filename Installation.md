@@ -3,12 +3,38 @@
  
 The recommended way to install AB12PHYLO is via [conda](https://docs.conda.io/), as it enables easy installation of the widget toolkit for the graphical user interface, [GTK](https://www.gtk.org/).
 
-| :memo: | WINDOWS USERS |
-|--------|:--------------|
+#### a) quick installation on Windows
+:exclamation: Windows users must use Anaconda.  
+Install Anaconda from [here](https://www.anaconda.com/products/individual). Then, start Anaconda Navigator and create a new python environment.
 
-*Windows users **must** use Anaconda, and run `ab12phylo-init` before starting the graphical `ab12phylo`!*
+<img src="https://github.com/lkndl/ab12phylo/wiki/images/navigator_01.png" width="946">  
 
-#### a) install to an existing python3 conda environment
+Click the green arrow on the right to open a Terminal in this environment. In this command-line interface, you will see something like `(<env>) C:\Users\<your_user_name>>`. Now install AB12PHYLO by entering the command:
+```shell script
+conda install -c lkndl -c conda-forge -c bioconda ab12phylo
+```
+:exclamation: Windows users should manually run `ab12phylo-init`!  
+After the installation finishes, please enter the command to download test data and some important non-python tools now:
+```shell script
+ab12phylo-init
+```
+You can decline downloading BLAST+ as it is not currently fully supported for Windows, but download at least one from RAxML-NG and IQ-Tree 2.   
+You can now run `ab12phylo`.   
+
+Instead of using Anaconda Navigator, you can also directly start Anaconda Prompt: 
+
+<img src="https://github.com/lkndl/ab12phylo/wiki/images/navigator_04.png" width="946">  
+
+and then run one after the other (using `ab1` as an example environment name as above)
+```shell script
+conda create -n ab1 python
+conda activate ab1
+conda install -c lkndl -c conda-forge -c bioconda ab12phylo
+ab12phylo-init
+ab12phylo
+```
+
+#### b) install to an existing python3 conda environment
 ```shell script
 conda activate <env>
 conda install -c lkndl -c conda-forge -c bioconda ab12phylo
@@ -40,8 +66,8 @@ conda install -c conda-forge adwaita-icon-theme hicolor-icon-theme
 
 If you get an `UnsatisfiableError` in conda because of incompatible packages, please use the next approach:
 
-#### b) install to a newly created python3 conda environment
-You could run `conda create -n <env> python=3.x` with `x==6|7|8|9` and proceed as in [a)](#a-install-to-an-existing-python3-conda-environment) or download [this file](https://github.com/lkndl/ab12phylo/blob/main/recipe/ab1.yaml) for Linux or [that file](https://github.com/lkndl/ab12phylo/blob/main/recipe/win.yaml) for Windows, then open a terminal or Anaconda Powershell in your download folder and set up the environment specified inside. For Linux:
+#### c) tailor a conda environment for AB12PHYLO 
+You could run `conda create -n <env> python=3.x` with `x==6|7|8|9` and proceed as in [a)](#b-install-to-an-existing-python3-conda-environment) or download [this file](https://github.com/lkndl/ab12phylo/blob/main/recipe/ab1.yaml) for Linux or [that file](https://github.com/lkndl/ab12phylo/blob/main/recipe/win.yaml) for Windows, then open a terminal or Anaconda Powershell in your download folder and set up the environment specified inside. For Linux:
 ```shell script
 conda env create -f ab1.yaml
 ```
@@ -55,8 +81,8 @@ conda activate ab1
 conda install -c lkndl -c conda-forge -c bioconda ab12phylo
 ```
 
-#### c) install via pip from PyPI to your system python
-This is possibly the method with the most freedom for users on Ubuntu or any Linux with GTK installed per default, but make sure you are definitely not in a conda environment, i.e. there is no `(<env>)` to the left of your shell prompt like this:
+#### d) install via pip from PyPI to your system python
+This is a nice way for users of Ubuntu or any Linux with GTK installed per default, but make sure you are definitely not in a conda environment, i.e. there is no `(<env>)` to the left of your shell prompt like this:
 ```console
 (<env>) foo@bar:~$ conda deactivate
 foo@bar:~$ 
@@ -68,17 +94,16 @@ pip install ab12phylo
 
 If starting `ab12phylo` fails with `No module named 'gi'`, [here](https://pygobject.readthedocs.io/en/latest/getting_started.html) are instructions to install PyGObject. Please be careful, python is probably important for your system!
 
-#### d) build AB12PHYLO from source using git and pip 
-Should work on any system and will always install the latest version:
+#### e) build AB12PHYLO from source using git and pip 
 ```shell script
 git clone https://github.com/lkndl/ab12phylo
 cd ab12phylo
 pip install --upgrade pip
 pip install .
 ```
-Please see [a)](#a-install-to-an-existing-python3-conda-environment) and [c)](#c-install-via-pip-from-pypi-to-your-system-python) if something goes wrong.
+Please see [a)](#b-install-to-an-existing-python3-conda-environment) and [c)](#d-install-via-pip-from-pypi-to-your-system-python) if something goes wrong.
 
-#### e) install via pip inside a conda environment
+#### f) install via pip inside a conda environment
 If you are on Linux and would like to install via `pip` inside your conda `<env>`, please check `which python` and `which pip` is active inside the environment (where you will see `(<env>)` to the left of your shell prompt, not shown above).
 
 ```console
@@ -95,7 +120,7 @@ On Windows, use `where` in CMD or `get-command` in a PowerShell instead of `whic
 
 In the case outlined above, `pip` points to a version outside your conda installation, so use `pip3`. If neither points to your conda, re-start your shell and check the environment. Sometimes there is no `pip` at all, which can be fixed on Linux using your package manager (or `sudo apt-get install python3-pip` on Ubuntu), or in conda via `conda install -c conda-forge pip`.
 
-If you see `No module named 'gi'` make sure to fix that with conda as described in [a)](#a-install-to-an-existing-python3-conda-environment).
+If you see `No module named 'gi'` make sure to fix that with conda as described in [a)](#b-install-to-an-existing-python3-conda-environment).
 
 ## Updating
  
@@ -105,7 +130,7 @@ conda update -c lkndl ab12phylo
 # or
 pip install ab12phylo -U
 ```
-But you will more likely want to update to the newest GitHub version. If you have not done [d)](#d-build-ab12phylo-from-source-using-git-and-pip) before, run
+But you will more likely want to update to the newest GitHub version. If you have not done [d)](#e-build-ab12phylo-from-source-using-git-and-pip) before, run
 ```shell script
 git clone https://github.com/lkndl/ab12phylo
 cd ab12phylo
