@@ -1,6 +1,6 @@
 
 
-Visit our Lab: https://www.remcostam.com/
+Visit our Lab: https://www.phytopathology.uni-kiel.de/en
 
 * [Readme](https://github.com/lkndl/ab12phylo#readme)
   - [Documentation](https://github.com/lkndl/ab12phylo/#documentation)
